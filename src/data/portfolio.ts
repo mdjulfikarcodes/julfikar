@@ -1,12 +1,12 @@
 export const portfolio = {
   name: "Md Julfikar Ali",
   initials: "MJA",
-  designation: "Frontend Developer",
+  designation: "MERN Stack Developer",
   location: "Bangladesh",
   shortIntro:
     "I build responsive, accessible, and user-friendly web experiences with modern frontend technologies.",
   about:
-    "I am a web development learner who enjoys turning ideas into clean, useful digital experiences. My journey started with the fundamentals of the web and grew into building interactive applications with React and Next.js. I enjoy solving UI problems, learning new tools, and improving the small details that make a product easier to use. Outside coding, I enjoy learning, exploring design inspiration, and spending time with family and friends.",
+    "I am a dedicated MERN Stack Developer who enjoys turning ideas into clean, useful digital experiences. My journey started with the fundamentals of the web and grew into building full-stack applications using React, Next.js, Node.js, and MongoDB. I enjoy solving problems, learning new tools, and improving the small details that make a product easy to use. Alongside my studies and internship, I love exploring design inspiration and spending quality time with my family and friends.",
   email: "julfikar0034@gmail.com",
   emailSubject: "Project inquiry — via your portfolio",
   emailBody:
@@ -21,35 +21,37 @@ export const portfolio = {
     facebook: "https://www.facebook.com/mdjulfikarrabby",
   },
   skills: [
-    { category: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "React", "Next.js"] },
-    { category: "Styling", items: ["Tailwind CSS", "Responsive Design", "CSS Animation"] },
-    { category: "Tools & Workflow", items: ["Git", "GitHub", "VS Code", "REST APIs"] }
+    { category: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React.js", "Next.js"] },
+    { category: "Backend", items: ["Node.js", "Express.js", "REST APIs", "JWT Authentication"] },
+    { category: "Database", items: ["MongoDB"] },
+    { category: "Styling", items: ["Tailwind CSS", "Shadcn UI", "Responsive Design"] },
+    { category: "Tools & Workflow", items: ["Git", "GitHub", "VS Code", "Postman", "Vercel"] }
   ],
   education: [
     {
-      degree: "Diploma In Computer Science & Technology",
+      degree: "Diploma in Computer Science & Technology",
       institution: "Greenland Polytechnic Institute",
-      year: "2026 (Expected)",
-      detail: "Diploma in Computer Technology, Greenland Polytechnic Institute"
+      year: "Ongoing (Expected 2026)",
+      detail: "Currently pursuing a Diploma in CSE. Also doing an Industrial Internship to gain practical industry experience."
     }
   ],
   experience: [
     {
-      role: "Learning & Personal Projects",
-      company: "Independent",
+      role: "Independent Web Developer",
+      company: "Self-Employed",
       period: "Present",
-      detail: "Building projects to practise frontend development, responsive layouts, API integration, and reusable components."
+      detail: "Designed and built full-stack web applications, focusing on responsive UI layouts, secure authentication, REST API integration, and reusable component architecture."
     }
   ],
   projects: [
     {
-      slug: "bazar-dor",
-      name: "Bazar Dor",
+      slug: "selon-book",
+      name: "Salon Book",
       category: "Market Price Dashboard",
       image: "/projects/bazar-dor.svg",
       description: "A market-price interface for browsing products and viewing price movements in a clear, responsive layout.",
       tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "REST API"],
-      liveUrl: "https://a7-bazar-dor-2olp.vercel.app/",
+      liveUrl: "https://salonbook-client-chi.vercel.app/",
       repoUrl: "https://github.com/mdjulfikarcodes/A7-Bazar-Dor",
       challenges: [
         "Handling API responses and loading or empty states.",
