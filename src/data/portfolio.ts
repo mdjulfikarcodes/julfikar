@@ -45,63 +45,64 @@ export const portfolio = {
   ],
   projects: [
     {
-      slug: "selon-book",
-      name: "Salon Book",
-      category: "Market Price Dashboard",
-      image: "/projects/bazar-dor.svg",
-      description: "A market-price interface for browsing products and viewing price movements in a clear, responsive layout.",
-      tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "REST API"],
+      slug: "salonbook",
+      name: "SalonBook",
+      category: "Salon Appointment Platform",
+      image: "/projects/SalonBook.svg",
+      description: "A full-stack salon booking platform with separate customer and admin dashboards, featuring secure JWT authentication, service management, appointment booking, and Stripe payments.",
+      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI", "Better Auth", "Stripe", "Express.js", "MongoDB"],
       liveUrl: "https://salonbook-client-chi.vercel.app/",
-      repoUrl: "https://github.com/mdjulfikarcodes/A7-Bazar-Dor",
+      repoUrl: "https://github.com/mdjulfikarcodes/salonbook-client",
       challenges: [
-        "Handling API responses and loading or empty states.",
-        "Filtering products by price direction and sorting the results.",
-        "Keeping product cards readable across mobile and desktop screens."
+        "Implemented robust role-based access control (RBAC) to keep Admin and Customer dashboards secure.",
+        "Integrated Stripe Checkout and handled webhook verification to update payment statuses securely.",
+        "Handled image uploads efficiently by sending base64 data to the backend via ImgBB API."
       ],
       improvements: [
-        "Add better loading, error, and empty states.",
-        "Add product search and category filters.",
-        "Improve accessibility and automated tests."
+        "Add automated email notifications for appointment confirmations and cancellations.",
+        "Implement real-time appointment slot availability using WebSockets.",
+        "Add an advanced analytics dashboard for salon owners to track revenue trends."
       ]
     },
     {
-      slug: "fit-log",
-      name: "Fit Log",
-      category: "Fitness Planner",
-      image: "/projects/fit-log.svg",
-      description: "A fitness planning interface for exploring workout plans and organising saved activities.",
-      tech: ["Next.js", "React", "JavaScript", "CSS", "REST API"],
-      liveUrl: "https://b14-a6-fit-log-ecru.vercel.app/",
-      repoUrl: "https://github.com/mdjulfikarcodes/B14-A6-Fit-Log",
+      slug: "creativo",
+      name: "Creativo",
+      category: "Studio Marketplace",
+      image: "/projects/Creativo.svg",
+      description: "A full-stack, peer-to-peer marketplace for the creative industry, connecting studio hosts with creators. Features secure authentication, booking management, and analytics dashboards.",
+      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Express.js", "MongoDB", "Better Auth", "JWT"],
+      liveUrl: "https://creativo-frontend-one.vercel.app/",
+      repoUrl: "https://github.com/mdjulfikarcodes/creativo-client",
       challenges: [
-        "Organising plan and saved views into a clear interface.",
-        "Managing fetched data and rendering useful empty states.",
-        "Making cards and navigation responsive."
+        "Solved cross-domain session persistence between Vercel and Render using HTTPOnly cookies.",
+        "Engineered a custom MongoDB query to prevent double-booking by checking overlapping time slots.",
+        "Handled Next.js Edge Runtime limitations by moving heavy session validation to client-side React hooks.",
+        "Fixed MongoDB ObjectId vs String mismatch to ensure accurate dashboard statistics."
       ],
       improvements: [
-        "Add user accounts and persistent saved plans.",
-        "Add weekly progress summaries.",
-        "Improve filtering and accessibility."
+        "Add a real-time chat system between hosts and creators.",
+        "Integrate a location-based map view for browsing studios.",
+        "Implement a recommendation engine based on user search history."
       ]
     },
     {
-      slug: "bangla-news-24",
-      name: "Bangla News 24",
-      category: "News Website",
-      image: "/projects/bangla-news-24.svg",
-      description: "A Bangla news website concept focused on readable headlines, news categories, and a responsive reading experience.",
-      tech: ["Next.js", "React", "TypeScript", "CSS", "REST API"],
-      liveUrl: "https://bangla-news-24-khaki.vercel.app/",
-      repoUrl: "https://github.com/mdjulfikarcodes/bangla-news-24",
+      slug: "bazar-dor",
+      name: "BazarDor",
+      category: "Market Price Dashboard",
+      image: "/projects/BazarDor.svg",
+      description: "A Bengali-first platform for tracking daily market prices. Features real-time price tickers, market-wise price comparisons, and secure authentication.",
+      tech: ["Next.js 16", "TypeScript", "Tailwind CSS", "DaisyUI", "Better Auth", "MongoDB"],
+      liveUrl: "https://bazar-dor.vercel.app/",
+      repoUrl: "https://github.com/mdjulfikarcodes/bazar-dor",
       challenges: [
-        "Presenting news content in a clean hierarchy.",
-        "Handling remote images and API loading states.",
-        "Maintaining a consistent layout on smaller devices."
+        "Building a fully Bengali-first UI with Bangla numbers and Noto Sans Bengali font.",
+        "Managing session authentication with Google and GitHub OAuth using Better Auth.",
+        "Implementing a real-time price ticker (Marquee) to show daily price changes dynamically."
       ],
       improvements: [
-        "Add search and category-based navigation.",
-        "Add accessible article pages and metadata.",
-        "Improve image optimisation and error handling."
+        "Add a user-specific wishlist to track favorite products.",
+        "Implement a historical price chart using a charting library.",
+        "Add push notifications when a specific product's price drops."
       ]
     }
   ]
