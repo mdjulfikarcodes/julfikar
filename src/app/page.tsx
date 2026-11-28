@@ -9,6 +9,7 @@ import {
   Mail,
   MapPin,
   Phone,
+  Send,
   Sparkles,
   Code2,
   Heart,
@@ -18,6 +19,7 @@ import {
 import { portfolio, emailHref } from "@/data/portfolio";
 import SectionHeading from "@/components/SectionHeading";
 import ProjectCard from "@/components/ProjectCard";
+import ContactForm from "@/components/ContactForm";
 
 export default function HomePage() {
   return (
@@ -411,6 +413,25 @@ export default function HomePage() {
                   />
                 </a>
               </div>
+            </div>
+
+            {/* Contact Form */}
+            <div className="relative mt-9 border-t border-white/10 pt-8">
+              <span className="eyebrow mb-4">
+                <Send size={15} />
+                Send a message
+              </span>
+
+              <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
+                Fill out the form below
+              </h3>
+
+              <p className="section-copy mt-2 text-sm">
+                Share a few details and I will get back to you as soon as
+                possible.
+              </p>
+
+              <ContactForm />
             </div>
 
             <div className="relative mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
