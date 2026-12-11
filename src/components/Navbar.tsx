@@ -3,7 +3,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+
+import { useTheme } from "@/components/ThemeProvider";
 
 const links = [
   { label: "Home", href: "/#top", id: "" },
@@ -22,6 +24,12 @@ const sectionIds = links
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const { resolvedTheme, toggleTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -84,7 +92,7 @@ export default function Navbar() {
 
   return (
     <header className="nav-shell">
-      <nav className="container flex min-h-[74px] items-center justify-between gap-5">
+      <nav className="container flex min-h-[74px] items-center justify-between gap-4 sm:gap-5">
         {/* Logo */}
         <Link
           href="/"
@@ -114,25 +122,49 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Desktop Contact Button */}
-        <Link
-          href="/#contact"
-          className="btn btn-primary hidden md:inline-flex"
-        >
-          Let&apos;s Talk
-        </Link>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="btn btn-secondary px-3!"
+            aria-label={
+              mounted && resolvedTheme === "light"
+                ? "Switch to dark mode"
+                : "Switch to light mode"
+            }
+            title={
+              mounted && resolvedTheme === "light"
+                ? "Switch to dark mode"
+                : "Switch to light mode"
+            }
+            onClick={toggleTheme}
+          >
+            {mounted && resolvedTheme === "light" ? (
+              <Moon size={18} />
+            ) : (
+              <Sun size={18} />
+            )}
+          </button>
 
-        {/* Hamburger: mobile only */}
-        <button
-          type="button"
-          className="btn btn-secondary md:hidden"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-          onClick={() => setOpen((previous) => !previous)}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+          {/* Desktop Contact Button */}
+          <Link
+            href="/#contact"
+            className="btn btn-primary hidden md:inline-flex"
+          >
+            Let&apos;s Talk
+          </Link>
+
+          {/* Hamburger: mobile only */}
+          <button
+            type="button"
+            className="btn btn-secondary md:hidden"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((previous) => !previous)}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Navigation */}

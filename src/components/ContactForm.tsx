@@ -54,13 +54,13 @@ const EMPTY_VALUES: FormValues = {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const LABEL_CLASS =
-  "mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-slate-400";
+  "mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]";
 
 const INPUT_CLASS =
-  "w-full rounded-xl border bg-white/[.03] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400/60 focus:bg-white/[.05] focus:ring-2 focus:ring-blue-400/15 disabled:opacity-60";
+  "w-full rounded-xl border bg-[var(--surface-input)] px-4 py-3 text-sm text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-blue-400/60 focus:bg-[var(--surface-input-focus)] focus:ring-2 focus:ring-blue-400/15 disabled:opacity-60";
 
 function inputClass(hasError: boolean): string {
-  return hasError ? `${INPUT_CLASS} border-rose-400/60` : `${INPUT_CLASS} border-white/10`;
+  return hasError ? `${INPUT_CLASS} border-rose-400/60` : `${INPUT_CLASS} border-[var(--line)]`;
 }
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -99,7 +99,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.18, ease: EASE }}
-          className="mt-2 flex items-center gap-1.5 text-xs text-rose-300"
+          className="mt-2 flex items-center gap-1.5 text-xs text-[var(--rose)]"
         >
           <AlertCircle size={13} />
           {message}
@@ -459,7 +459,7 @@ export default function ContactForm() {
             </motion.span>
           </motion.button>
 
-          <p className="text-xs leading-6 text-slate-500">
+          <p className="text-xs leading-6 text-[var(--muted)]">
             Your email stays private and is only used to reply to you.
           </p>
         </motion.div>
@@ -480,8 +480,8 @@ export default function ContactForm() {
               <div
                 className={`flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl backdrop-blur-md ${
                   notification.type === "success"
-                    ? "border-emerald-400/30 bg-emerald-950/90 text-emerald-100"
-                    : "border-rose-400/30 bg-rose-950/90 text-rose-100"
+                    ? "border-[var(--success-border)] bg-[var(--success-bg)] text-[var(--success-text)]"
+                    : "border-[var(--error-border)] bg-[var(--error-bg)] text-[var(--error-text)]"
                 }`}
               >
                 {notification.type === "success" ? (
@@ -496,7 +496,7 @@ export default function ContactForm() {
                   type="button"
                   onClick={() => setNotification(null)}
                   aria-label="Close notification"
-                  className="ml-auto shrink-0 rounded-md p-1 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/20"
+                  className="ml-auto shrink-0 rounded-md p-1 transition hover:bg-[var(--surface-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--line)]"
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.92 }}
                 >

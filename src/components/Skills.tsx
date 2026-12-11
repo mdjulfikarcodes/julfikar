@@ -100,7 +100,7 @@ export default function Skills() {
                 data-reveal=""
               >
                 <motion.div
-                  className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-blue-200"
+                  className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/20 text-[var(--blue)]"
                   variants={cardItemVariants}
                 >
                   <Code2 size={21} />

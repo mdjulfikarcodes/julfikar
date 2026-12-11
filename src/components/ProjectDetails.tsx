@@ -49,7 +49,7 @@ export default function ProjectDetails({
         >
           <Link
             href="/#projects"
-            className="mb-8 inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"
+            className="mb-8 inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--text)]"
           >
             <ArrowLeft size={16} /> Back to all projects
           </Link>
@@ -176,7 +176,7 @@ export default function ProjectDetails({
             </motion.div>
 
             <motion.div
-              className="mt-7 border-t border-white/10 pt-6"
+              className="mt-7 border-t border-[var(--line)] pt-6"
               variants={revealItemSmall}
               data-reveal=""
             >
@@ -184,28 +184,28 @@ export default function ProjectDetails({
               <div className="mt-4 flex flex-col gap-3 text-sm">
                 {hasLiveDemo ? (
                   <a
-                    className="flex items-center gap-2 text-slate-300 hover:text-white"
+                    className="flex items-center gap-2 text-[var(--nav-link)] hover:text-[var(--text)]"
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <ExternalLink size={16} className="text-blue-300" /> Open
+                    <ExternalLink size={16} className="text-[var(--blue)]" /> Open
                     live demo <ArrowUpRight size={14} />
                   </a>
                 ) : (
-                  <span className="flex items-center gap-2 text-slate-500">
-                    <ExternalLink size={16} className="text-slate-600" /> Live
+                  <span className="flex items-center gap-2 text-[var(--muted)]">
+                    <ExternalLink size={16} className="text-[var(--muted)]" /> Live
                     demo coming soon
                   </span>
                 )}
 
                 <a
-                  className="flex items-center gap-2 text-slate-300 hover:text-white"
+                  className="flex items-center gap-2 text-[var(--nav-link)] hover:text-[var(--text)]"
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <Github size={16} className="text-blue-300" /> View source code{" "}
+                  <Github size={16} className="text-[var(--blue)]" /> View source code{" "}
                   <ArrowUpRight size={14} />
                 </a>
               </div>
@@ -226,7 +226,7 @@ export default function ProjectDetails({
             data-reveal=""
           >
             <h2 className="flex items-center gap-2 text-xl font-bold">
-              <span className="rounded-lg bg-blue-400/10 p-2 text-blue-300">
+              <span className="rounded-lg bg-blue-400/10 p-2 text-[var(--blue)]">
                 <CheckCircle2 size={18} />
               </span>
               Challenges faced
@@ -235,12 +235,12 @@ export default function ProjectDetails({
             <motion.ul className="mt-5 space-y-4" variants={revealContainerTight}>
               {project.challenges.map((item) => (
                 <motion.li
-                  className="flex gap-3 text-sm leading-7 text-slate-400"
+                  className="flex gap-3 text-sm leading-7 text-[var(--muted)]"
                   key={item}
                   variants={revealItemSmall}
                   data-reveal=""
                 >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-300" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--blue)]" />
                   {item}
                 </motion.li>
               ))}
@@ -253,7 +253,7 @@ export default function ProjectDetails({
             data-reveal=""
           >
             <h2 className="flex items-center gap-2 text-xl font-bold">
-              <span className="rounded-lg bg-violet-400/10 p-2 text-violet-300">
+              <span className="rounded-lg bg-violet-400/10 p-2 text-[var(--purple)]">
                 <ArrowUpRight size={18} />
               </span>
               Future improvements
@@ -262,12 +262,12 @@ export default function ProjectDetails({
             <motion.ul className="mt-5 space-y-4" variants={revealContainerTight}>
               {project.improvements.map((item) => (
                 <motion.li
-                  className="flex gap-3 text-sm leading-7 text-slate-400"
+                  className="flex gap-3 text-sm leading-7 text-[var(--muted)]"
                   key={item}
                   variants={revealItemSmall}
                   data-reveal=""
                 >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-300" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--purple)]" />
                   {item}
                 </motion.li>
               ))}

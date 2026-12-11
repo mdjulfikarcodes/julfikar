@@ -12,7 +12,7 @@ export default function ProjectsSection() {
   return (
     <MotionConfig reducedMotion="user">
       <section
-        className="section border-y border-white/[.06] bg-white/[.015]"
+        className="section border-y border-[var(--line)] bg-[var(--surface-softer)]"
         id="projects"
       >
         <div className="container">

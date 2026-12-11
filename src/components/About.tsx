@@ -56,7 +56,7 @@ export default function About() {
   return (
     <MotionConfig reducedMotion="user">
       <section
-        className="section border-y border-white/[.06] bg-white/[.015]"
+        className="section border-y border-[var(--line)] bg-[var(--surface-softer)]"
         id="about"
       >
         <motion.div
@@ -78,7 +78,7 @@ export default function About() {
             variants={itemVariants}
             data-reveal=""
           >
-            <p className="leading-8 text-slate-300">{portfolio.about}</p>
+            <p className="leading-8 text-[var(--nav-link)]">{portfolio.about}</p>
 
             <motion.div
               className="mt-6 flex flex-wrap gap-3"

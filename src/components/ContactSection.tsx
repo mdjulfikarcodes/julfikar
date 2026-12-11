@@ -81,7 +81,7 @@ export default function ContactSection() {
                 viewport={{ once: true, amount: 0.2 }}
               >
                 <motion.a
-                  className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[.025] p-4 hover:border-blue-300/40"
+                  className="flex items-center gap-4 rounded-xl border border-[var(--line)] bg-[var(--surface-softer)] p-4 hover:border-[var(--blue)]/40"
                   href={emailHref}
                   variants={revealItemSmall}
                   whileHover={{
@@ -90,12 +90,12 @@ export default function ContactSection() {
                   }}
                   data-reveal=""
                 >
-                  <span className="rounded-xl bg-blue-400/10 p-3 text-blue-300">
+                  <span className="rounded-xl bg-blue-400/10 p-3 text-[var(--blue)]">
                     <Mail size={19} />
                   </span>
 
                   <span>
-                    <span className="block text-xs text-slate-500">
+                    <span className="block text-xs text-[var(--muted)]">
                       Email
                     </span>
                     <span className="mt-1 block break-all text-sm font-semibold">
@@ -105,12 +105,12 @@ export default function ContactSection() {
 
                   <ExternalLink
                     size={15}
-                    className="ml-auto text-slate-500"
+                    className="ml-auto text-[var(--muted)]"
                   />
                 </motion.a>
 
                 <motion.a
-                  className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[.025] p-4 hover:border-blue-300/40"
+                  className="flex items-center gap-4 rounded-xl border border-[var(--line)] bg-[var(--surface-softer)] p-4 hover:border-[var(--blue)]/40"
                   href={`tel:${portfolio.phone}`}
                   variants={revealItemSmall}
                   whileHover={{
@@ -119,12 +119,12 @@ export default function ContactSection() {
                   }}
                   data-reveal=""
                 >
-                  <span className="rounded-xl bg-violet-400/10 p-3 text-violet-300">
+                  <span className="rounded-xl bg-violet-400/10 p-3 text-[var(--purple)]">
                     <Phone size={19} />
                   </span>
 
                   <span>
-                    <span className="block text-xs text-slate-500">
+                    <span className="block text-xs text-[var(--muted)]">
                       Phone
                     </span>
                     <span className="mt-1 block text-sm font-semibold">
@@ -134,12 +134,12 @@ export default function ContactSection() {
 
                   <ExternalLink
                     size={15}
-                    className="ml-auto text-slate-500"
+                    className="ml-auto text-[var(--muted)]"
                   />
                 </motion.a>
 
                 <motion.a
-                  className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[.025] p-4 hover:border-emerald-300/40"
+                  className="flex items-center gap-4 rounded-xl border border-[var(--line)] bg-[var(--surface-softer)] p-4 hover:border-[var(--green)]/40"
                   href={`https://wa.me/${portfolio.whatsapp}`}
                   target="_blank"
                   rel="noreferrer"
@@ -150,12 +150,12 @@ export default function ContactSection() {
                   }}
                   data-reveal=""
                 >
-                  <span className="rounded-xl bg-emerald-400/10 p-3 text-emerald-300">
+                  <span className="rounded-xl bg-emerald-400/10 p-3 text-[var(--green)]">
                     <Phone size={19} />
                   </span>
 
                   <span>
-                    <span className="block text-xs text-slate-500">
+                    <span className="block text-xs text-[var(--muted)]">
                       WhatsApp
                     </span>
                     <span className="mt-1 block text-sm font-semibold">
@@ -165,7 +165,7 @@ export default function ContactSection() {
 
                   <ExternalLink
                     size={15}
-                    className="ml-auto text-slate-500"
+                    className="ml-auto text-[var(--muted)]"
                   />
                 </motion.a>
               </motion.div>
@@ -173,7 +173,7 @@ export default function ContactSection() {
 
             {/* Contact Form */}
             <motion.div
-              className="relative mt-9 border-t border-white/10 pt-8"
+              className="relative mt-9 border-t border-[var(--line)] pt-8"
               variants={revealContainer}
               initial="hidden"
               whileInView="visible"
@@ -209,7 +209,7 @@ export default function ContactSection() {
             </motion.div>
 
             <motion.div
-              className="relative mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6"
+              className="relative mt-8 flex flex-wrap gap-3 border-t border-[var(--line)] pt-6"
               variants={revealContainerTight}
               initial="hidden"
               whileInView="visible"

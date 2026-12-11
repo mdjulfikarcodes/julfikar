@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <MotionConfig reducedMotion="user">
       <motion.footer
-        className="border-t border-white/10 py-8"
+        className="border-t border-[var(--line)] py-8"
         variants={revealContainer}
         initial="hidden"
         whileInView="visible"
@@ -20,12 +20,12 @@ export default function Footer() {
         <div className="container flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
           <motion.div variants={revealItemSmall} data-reveal="">
             <Link href="/" className="flex items-center gap-2 font-bold">
-              <Code2 size={19} className="text-blue-300" /> {portfolio.name}
+              <Code2 size={19} className="text-[var(--blue)]" /> {portfolio.name}
             </Link>
           </motion.div>
 
           <motion.p
-            className="text-xs text-slate-500"
+            className="text-xs text-[var(--muted)]"
             variants={revealItemSmall}
             data-reveal=""
           >

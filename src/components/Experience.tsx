@@ -30,7 +30,7 @@ export default function Experience() {
           </motion.div>
 
           <motion.div
-            className="relative ml-2 border-l border-blue-300/30 pl-7"
+            className="relative ml-2 border-l border-[var(--blue)]/30 pl-7"
             variants={revealContainer}
             initial="hidden"
             whileInView="visible"
@@ -47,17 +47,17 @@ export default function Experience() {
                 }}
                 data-reveal=""
               >
-                <span className="absolute -left-[34px] top-7 h-3 w-3 rounded-full border-2 border-blue-300 bg-[#080b14]" />
+                <span className="absolute -left-[34px] top-7 h-3 w-3 rounded-full border-2 border-[var(--blue)] bg-[var(--bg)]" />
 
-                <p className="text-sm font-semibold text-blue-300">
+                <p className="text-sm font-semibold text-[var(--blue)]">
                   {item.period}
                 </p>
 
                 <h3 className="mt-2 text-xl font-bold">{item.role}</h3>
 
-                <p className="mt-1 text-sm text-slate-300">{item.company}</p>
+                <p className="mt-1 text-sm text-[var(--nav-link)]">{item.company}</p>
 
-                <p className="mt-3 text-sm leading-7 text-slate-400">
+                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
                   {item.detail}
                 </p>
               </motion.article>

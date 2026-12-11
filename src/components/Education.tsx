@@ -14,7 +14,7 @@ export default function Education() {
   return (
     <MotionConfig reducedMotion="user">
       <section
-        className="section border-y border-white/[.06] bg-white/[.015]"
+        className="section border-y border-[var(--line)] bg-[var(--surface-softer)]"
         id="education"
       >
         <div className="container">
@@ -51,13 +51,13 @@ export default function Education() {
                 }}
                 data-reveal=""
               >
-                <p className="text-sm font-bold text-blue-300">{item.year}</p>
+                <p className="text-sm font-bold text-[var(--blue)]">{item.year}</p>
 
                 <h3 className="mt-3 text-xl font-bold">{item.degree}</h3>
 
-                <p className="mt-2 text-slate-300">{item.institution}</p>
+                <p className="mt-2 text-[var(--nav-link)]">{item.institution}</p>
 
-                <p className="mt-3 text-sm leading-6 text-slate-400">
+                <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
                   {item.detail}
                 </p>
               </motion.article>

@@ -56,7 +56,7 @@ export default function Hero() {
           </motion.span>
 
           <motion.p
-            className="mt-7 text-sm font-semibold text-slate-300"
+            className="mt-7 text-sm font-semibold text-[var(--nav-link)]"
             variants={itemVariants}
             data-hero-reveal=""
           >
@@ -75,7 +75,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.h2
-            className="mt-5 text-xl font-bold text-slate-200 sm:text-2xl"
+            className="mt-5 text-xl font-bold text-[var(--text)] sm:text-2xl"
             variants={itemVariants}
             data-hero-reveal=""
           >
@@ -105,7 +105,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-400"
+            className="mt-8 flex flex-wrap items-center gap-4 text-sm text-[var(--muted)]"
             variants={itemVariants}
             data-hero-reveal=""
           >
@@ -115,7 +115,7 @@ export default function Hero() {
             </span>
 
             <a
-              className="flex items-center gap-2 hover:text-white"
+              className="flex items-center gap-2 hover:text-[var(--text)]"
               href={portfolio.socials.github}
               target="_blank"
               rel="noreferrer"
@@ -125,7 +125,7 @@ export default function Hero() {
             </a>
 
             <a
-              className="flex items-center gap-2 hover:text-white"
+              className="flex items-center gap-2 hover:text-[var(--text)]"
               href={portfolio.socials.linkedin}
               target="_blank"
               rel="noreferrer"
@@ -147,7 +147,7 @@ export default function Hero() {
           <div className="absolute -inset-5 rounded-[40px] bg-gradient-to-br from-blue-500/20 to-violet-500/20 blur-2xl" />
 
           <div className="panel relative p-4">
-            <div className="rounded-[18px] border border-white/10 bg-[#0b1020] p-5">
+            <div className="rounded-[18px] border border-[var(--line)] bg-[var(--panel-inner)] p-5">
               <div className="mb-5 flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
@@ -155,7 +155,7 @@ export default function Hero() {
               </div>
 
               <div className="flex flex-col items-center py-5 text-center">
-                <div className="relative mb-5 h-40 w-40 overflow-hidden rounded-full border-2 border-blue-300/60 bg-gradient-to-br from-blue-500/30 to-violet-500/30 p-1">
+                <div className="relative mb-5 h-40 w-40 overflow-hidden rounded-full border-2 border-[var(--blue)]/60 bg-gradient-to-br from-blue-500/30 to-violet-500/30 p-1">
                   <Image
                     src="/Protfolio.png"
                     alt="Profile photo"
@@ -170,33 +170,33 @@ export default function Hero() {
                   {portfolio.name}
                 </h3>
 
-                <p className="mt-1 text-sm text-blue-300">
+                <p className="mt-1 text-sm text-[var(--blue)]">
                   {portfolio.designation}
                 </p>
 
-                <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
+                <p className="mt-4 max-w-xs text-sm leading-6 text-[var(--muted)]">
                   Curious mind. Thoughtful UI. Clean code. Always learning.
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-4 text-center">
+              <div className="grid grid-cols-3 gap-2 border-t border-[var(--line)] pt-4 text-center">
                 <div>
                   <p className="text-xl font-black">03+</p>
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-[var(--muted)]">
                     Projects
                   </p>
                 </div>
 
                 <div>
                   <p className="text-xl font-black">UI</p>
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-[var(--muted)]">
                     Focused
                   </p>
                 </div>
 
                 <div>
                   <p className="text-xl font-black">∞</p>
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-[var(--muted)]">
                     Learning
                   </p>
                 </div>
