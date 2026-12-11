@@ -12,7 +12,7 @@ const links = [
   { label: "Education", href: "/#education", id: "education" },
   { label: "Experience", href: "/#experience", id: "experience" },
   { label: "Projects", href: "/#projects", id: "projects" },
-  { label: "Contact", href: "/#contact", id: "contact" },
+  { label: "Contacterrrrrr", href: "/#contact", id: "contact" },
 ];
 
 const sectionIds = links

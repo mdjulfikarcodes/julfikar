@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  type Variants,
+} from "motion/react";
+import {
   AlertCircle,
   CheckCircle2,
   Loader2,
@@ -55,6 +61,52 @@ const INPUT_CLASS =
 
 function inputClass(hasError: boolean): string {
   return hasError ? `${INPUT_CLASS} border-rose-400/60` : `${INPUT_CLASS} border-white/10`;
+}
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const formVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      delayChildren: 0.05,
+      staggerChildren: 0.07,
+    },
+  },
+};
+
+const fieldVariants: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: EASE },
+  },
+};
+
+const FOCUS_GLOW = "0 0 0 3px rgba(96, 165, 250, 0.18)";
+const FOCUS_REST = "0 0 0 0 rgba(96, 165, 250, 0)";
+
+/** Animated inline validation message. */
+function FieldError({ id, message }: { id: string; message?: string }) {
+  return (
+    <AnimatePresence initial={false}>
+      {message && (
+        <motion.p
+          id={id}
+          key={id}
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.18, ease: EASE }}
+          className="mt-2 flex items-center gap-1.5 text-xs text-rose-300"
+        >
+          <AlertCircle size={13} />
+          {message}
+        </motion.p>
+      )}
+    </AnimatePresence>
+  );
 }
 
 /** Validate the whole form and return one message per invalid field. */
@@ -118,6 +170,9 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [notification, setNotification] = useState<Notification | null>(null);
+  const [focusedField, setFocusedField] = useState<keyof FormValues | null>(
+    null
+  );
 
   // Extra guard so a double click can never trigger two requests.
   const submissionLock = useRef(false);
@@ -200,237 +255,258 @@ export default function ContactForm() {
     }
   }
 
+  /** Subtle animated focus glow, driven by React focus state. */
+  function focusProps(name: keyof FormValues) {
+    return {
+      onFocus: () => setFocusedField(name),
+      onBlur: () => setFocusedField(null),
+      animate: {
+        boxShadow: focusedField === name ? FOCUS_GLOW : FOCUS_REST,
+      },
+      transition: { duration: 0.2, ease: EASE },
+    };
+  }
+
   return (
-    <form className="mt-6" onSubmit={handleSubmit} noValidate>
-      {/* Honeypot field: hidden from people, tempting for bots. */}
-      <div
-        aria-hidden="true"
-        className="absolute -left-[9999px] h-px w-px overflow-hidden"
+    <MotionConfig reducedMotion="user">
+      <motion.form
+        className="mt-6"
+        onSubmit={handleSubmit}
+        noValidate
+        variants={formVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
       >
-        <label htmlFor="contact-company">Company</label>
-        <input
-          id="contact-company"
-          name="company"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={values.company}
-          onChange={handleChange}
-        />
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        {/* Full Name */}
-        <div>
-          <label className={LABEL_CLASS} htmlFor="contact-fullName">
-            Full Name <span className="text-rose-400">*</span>
-          </label>
-          <input
-            id="contact-fullName"
-            name="fullName"
-            type="text"
-            autoComplete="name"
-            maxLength={100}
-            placeholder="Your full name"
-            className={inputClass(Boolean(errors.fullName))}
-            value={values.fullName}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.fullName)}
-            aria-describedby={
-              errors.fullName ? "contact-fullName-error" : undefined
-            }
-          />
-          {errors.fullName && (
-            <p
-              id="contact-fullName-error"
-              className="mt-2 flex items-center gap-1.5 text-xs text-rose-300"
-            >
-              <AlertCircle size={13} />
-              {errors.fullName}
-            </p>
-          )}
-        </div>
-
-        {/* Email */}
-        <div>
-          <label className={LABEL_CLASS} htmlFor="contact-email">
-            Email Address <span className="text-rose-400">*</span>
-          </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            maxLength={254}
-            placeholder="you@example.com"
-            className={inputClass(Boolean(errors.email))}
-            value={values.email}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={
-              errors.email ? "contact-email-error" : undefined
-            }
-          />
-          {errors.email && (
-            <p
-              id="contact-email-error"
-              className="mt-2 flex items-center gap-1.5 text-xs text-rose-300"
-            >
-              <AlertCircle size={13} />
-              {errors.email}
-            </p>
-          )}
-        </div>
-
-        {/* Phone */}
-        <div>
-          <label className={LABEL_CLASS} htmlFor="contact-phone">
-            Phone Number
-          </label>
-          <input
-            id="contact-phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            maxLength={30}
-            placeholder="Optional"
-            className={inputClass(Boolean(errors.phone))}
-            value={values.phone}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={
-              errors.phone ? "contact-phone-error" : undefined
-            }
-          />
-          {errors.phone && (
-            <p
-              id="contact-phone-error"
-              className="mt-2 flex items-center gap-1.5 text-xs text-rose-300"
-            >
-              <AlertCircle size={13} />
-              {errors.phone}
-            </p>
-          )}
-        </div>
-
-        {/* Subject */}
-        <div>
-          <label className={LABEL_CLASS} htmlFor="contact-subject">
-            Subject <span className="text-rose-400">*</span>
-          </label>
-          <input
-            id="contact-subject"
-            name="subject"
-            type="text"
-            maxLength={150}
-            placeholder="What is this about?"
-            className={inputClass(Boolean(errors.subject))}
-            value={values.subject}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.subject)}
-            aria-describedby={
-              errors.subject ? "contact-subject-error" : undefined
-            }
-          />
-          {errors.subject && (
-            <p
-              id="contact-subject-error"
-              className="mt-2 flex items-center gap-1.5 text-xs text-rose-300"
-            >
-              <AlertCircle size={13} />
-              {errors.subject}
-            </p>
-          )}
-        </div>
-
-        {/* Message */}
-        <div className="sm:col-span-2">
-          <label className={LABEL_CLASS} htmlFor="contact-message">
-            Message <span className="text-rose-400">*</span>
-          </label>
-          <textarea
-            id="contact-message"
-            name="message"
-            rows={6}
-            maxLength={5000}
-            placeholder="Tell me a little about your project..."
-            className={`${inputClass(Boolean(errors.message))} resize-y`}
-            value={values.message}
-            onChange={handleChange}
-            aria-invalid={Boolean(errors.message)}
-            aria-describedby={
-              errors.message ? "contact-message-error" : undefined
-            }
-          />
-          {errors.message && (
-            <p
-              id="contact-message-error"
-              className="mt-2 flex items-center gap-1.5 text-xs text-rose-300"
-            >
-              <AlertCircle size={13} />
-              {errors.message}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70 disabled:transform-none disabled:hover:transform-none sm:w-auto"
-        >
-          {isSubmitting ? (
-            <>
-              <Loader2 size={17} className="animate-spin" />
-              Sending...
-            </>
-          ) : (
-            <>
-              <Send size={17} />
-              Send Message
-            </>
-          )}
-        </button>
-
-        <p className="text-xs leading-6 text-slate-500">
-          Your email stays private and is only used to reply to you.
-        </p>
-      </div>
-
-      {/* Lightweight notification */}
-      {notification && (
+        {/* Honeypot field: hidden from people, tempting for bots. */}
         <div
-          className="fixed bottom-5 left-1/2 z-[60] w-[min(440px,calc(100%-28px))] -translate-x-1/2 sm:left-auto sm:right-6 sm:translate-x-0"
-          role={notification.type === "error" ? "alert" : "status"}
-          aria-live="polite"
+          aria-hidden="true"
+          className="absolute -left-[9999px] h-px w-px overflow-hidden"
         >
-          <div
-            className={`flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl backdrop-blur-md ${
-              notification.type === "success"
-                ? "border-emerald-400/30 bg-emerald-950/90 text-emerald-100"
-                : "border-rose-400/30 bg-rose-950/90 text-rose-100"
-            }`}
-          >
-            {notification.type === "success" ? (
-              <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
-            ) : (
-              <AlertCircle size={18} className="mt-0.5 shrink-0" />
-            )}
-
-            <p className="text-sm leading-6">{notification.message}</p>
-
-            <button
-              type="button"
-              onClick={() => setNotification(null)}
-              aria-label="Close notification"
-              className="ml-auto shrink-0 rounded-md p-1 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/20"
-            >
-              <X size={15} />
-            </button>
-          </div>
+          <label htmlFor="contact-company">Company</label>
+          <input
+            id="contact-company"
+            name="company"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={values.company}
+            onChange={handleChange}
+          />
         </div>
-      )}
-    </form>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          {/* Full Name */}
+          <motion.div variants={fieldVariants} data-contact-reveal="">
+            <label className={LABEL_CLASS} htmlFor="contact-fullName">
+              Full Name <span className="text-rose-400">*</span>
+            </label>
+            <motion.input
+              id="contact-fullName"
+              name="fullName"
+              type="text"
+              autoComplete="name"
+              maxLength={100}
+              placeholder="Your full name"
+              className={inputClass(Boolean(errors.fullName))}
+              value={values.fullName}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.fullName)}
+              aria-describedby={
+                errors.fullName ? "contact-fullName-error" : undefined
+              }
+              {...focusProps("fullName")}
+            />
+            <FieldError
+              id="contact-fullName-error"
+              message={errors.fullName}
+            />
+          </motion.div>
+
+          {/* Email */}
+          <motion.div variants={fieldVariants} data-contact-reveal="">
+            <label className={LABEL_CLASS} htmlFor="contact-email">
+              Email Address <span className="text-rose-400">*</span>
+            </label>
+            <motion.input
+              id="contact-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              placeholder="you@example.com"
+              className={inputClass(Boolean(errors.email))}
+              value={values.email}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={
+                errors.email ? "contact-email-error" : undefined
+              }
+              {...focusProps("email")}
+            />
+            <FieldError id="contact-email-error" message={errors.email} />
+          </motion.div>
+
+          {/* Phone */}
+          <motion.div variants={fieldVariants} data-contact-reveal="">
+            <label className={LABEL_CLASS} htmlFor="contact-phone">
+              Phone Number
+            </label>
+            <motion.input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              maxLength={30}
+              placeholder="Optional"
+              className={inputClass(Boolean(errors.phone))}
+              value={values.phone}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={
+                errors.phone ? "contact-phone-error" : undefined
+              }
+              {...focusProps("phone")}
+            />
+            <FieldError id="contact-phone-error" message={errors.phone} />
+          </motion.div>
+
+          {/* Subject */}
+          <motion.div variants={fieldVariants} data-contact-reveal="">
+            <label className={LABEL_CLASS} htmlFor="contact-subject">
+              Subject <span className="text-rose-400">*</span>
+            </label>
+            <motion.input
+              id="contact-subject"
+              name="subject"
+              type="text"
+              maxLength={150}
+              placeholder="What is this about?"
+              className={inputClass(Boolean(errors.subject))}
+              value={values.subject}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.subject)}
+              aria-describedby={
+                errors.subject ? "contact-subject-error" : undefined
+              }
+              {...focusProps("subject")}
+            />
+            <FieldError id="contact-subject-error" message={errors.subject} />
+          </motion.div>
+
+          {/* Message */}
+          <motion.div
+            className="sm:col-span-2"
+            variants={fieldVariants}
+            data-contact-reveal=""
+          >
+            <label className={LABEL_CLASS} htmlFor="contact-message">
+              Message <span className="text-rose-400">*</span>
+            </label>
+            <motion.textarea
+              id="contact-message"
+              name="message"
+              rows={6}
+              maxLength={5000}
+              placeholder="Tell me a little about your project..."
+              className={`${inputClass(Boolean(errors.message))} resize-y`}
+              value={values.message}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={
+                errors.message ? "contact-message-error" : undefined
+              }
+              {...focusProps("message")}
+            />
+            <FieldError id="contact-message-error" message={errors.message} />
+          </motion.div>
+        </div>
+
+        <motion.div
+          className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center"
+          variants={fieldVariants}
+          data-contact-reveal=""
+        >
+          <motion.button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70 disabled:transform-none disabled:hover:transform-none sm:w-auto"
+            style={{ transitionProperty: "border-color, background-color" }}
+            whileHover={
+              isSubmitting ? undefined : { y: -2, scale: 1.015 }
+            }
+            whileTap={isSubmitting ? undefined : { scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 380, damping: 26 }}
+          >
+            <motion.span
+              key={isSubmitting ? "sending" : "idle"}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: EASE }}
+              className="inline-flex items-center gap-2"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 size={17} className="animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send size={17} />
+                  Send Message
+                </>
+              )}
+            </motion.span>
+          </motion.button>
+
+          <p className="text-xs leading-6 text-slate-500">
+            Your email stays private and is only used to reply to you.
+          </p>
+        </motion.div>
+
+        {/* Lightweight notification */}
+        <AnimatePresence mode="wait">
+          {notification && (
+            <motion.div
+              key={notification.message}
+              className="fixed bottom-5 left-0 right-0 z-[60] mx-auto w-[min(440px,calc(100%-28px))] sm:left-auto sm:right-6 sm:mx-0"
+              role={notification.type === "error" ? "alert" : "status"}
+              aria-live="polite"
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.25, ease: EASE }}
+            >
+              <div
+                className={`flex items-start gap-3 rounded-xl border px-4 py-3 shadow-2xl backdrop-blur-md ${
+                  notification.type === "success"
+                    ? "border-emerald-400/30 bg-emerald-950/90 text-emerald-100"
+                    : "border-rose-400/30 bg-rose-950/90 text-rose-100"
+                }`}
+              >
+                {notification.type === "success" ? (
+                  <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
+                ) : (
+                  <AlertCircle size={18} className="mt-0.5 shrink-0" />
+                )}
+
+                <p className="text-sm leading-6">{notification.message}</p>
+
+                <motion.button
+                  type="button"
+                  onClick={() => setNotification(null)}
+                  aria-label="Close notification"
+                  className="ml-auto shrink-0 rounded-md p-1 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/20"
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.92 }}
+                >
+                  <X size={15} />
+                </motion.button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.form>
+    </MotionConfig>
   );
 }

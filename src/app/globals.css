@@ -281,3 +281,14 @@ a {
   background: #72e5b0;
   box-shadow: 0 0 12px #72e5b0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-contact-reveal],
+  [data-hero-reveal],
+  [data-project-reveal],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
